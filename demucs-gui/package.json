@@ -95,6 +95,8 @@
     "fsevents@2.3.3": true
   },
   "overrides": {
-    "tar": "8.0.0"
+    "tar": "8.0.2",
+    "cross-spawn": "7.1.0",
+    "minimatch": "11.0.8"
   }
 }
