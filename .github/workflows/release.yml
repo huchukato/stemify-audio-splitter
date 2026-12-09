@@ -88,9 +88,12 @@ jobs:
           name: stemify-${{ matrix.platform }}
           path: |
             demucs-gui/release/*.dmg
+            demucs-gui/release/*.zip
             demucs-gui/release/*.exe
             demucs-gui/release/*.AppImage
             demucs-gui/release/*.deb
+            demucs-gui/release/*.yml
+            demucs-gui/release/*.blockmap
           if-no-files-found: error
 
   release:
@@ -101,6 +104,9 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: artifacts
+
+      - name: Set version
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
 
       - name: Create release
         uses: softprops/action-gh-release@v2
@@ -114,9 +120,9 @@ jobs:
             ## Downloads
             | Platform | File |
             |---|---|
-            | macOS (Apple Silicon) | `Stemify-*-arm64.dmg` |
-            | Windows (x64) | `Stemify Setup *.exe` |
-            | Linux (x64) | `Stemify-*.AppImage` · `*.deb` |
+            | macOS (Apple Silicon) | [`Stemify-${{ env.VERSION }}-arm64.dmg`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/Stemify-${{ env.VERSION }}-arm64.dmg) |
+            | Windows (x64) | [`Stemify.Setup.${{ env.VERSION }}.exe`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/Stemify.Setup.${{ env.VERSION }}.exe) |
+            | Linux (x64) | [`Stemify-${{ env.VERSION }}.AppImage`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/Stemify-${{ env.VERSION }}.AppImage) · [`.deb`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/stemify-desktop_${{ env.VERSION }}_amd64.deb) |
 
             The Demucs model (~84 MB) is downloaded automatically on first use.
             macOS: first launch requires right-click → Open (unsigned app).
