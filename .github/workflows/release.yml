@@ -80,7 +80,7 @@ jobs:
 
       - name: Build Electron app
         working-directory: demucs-gui
-        run: npx electron-builder
+        run: npx electron-builder --publish never
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -124,7 +124,7 @@ jobs:
             |---|---|
             | macOS (Apple Silicon) | [`Stemify-${{ env.VERSION }}-arm64.dmg`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/Stemify-${{ env.VERSION }}-arm64.dmg) |
             | Windows (x64) | [`Stemify.Setup.${{ env.VERSION }}.exe`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/Stemify.Setup.${{ env.VERSION }}.exe) |
-            | Linux (x64) | [`Stemify-${{ env.VERSION }}.AppImage`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/Stemify-${{ env.VERSION }}.AppImage) · [`.deb`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/stemify-desktop_${{ env.VERSION }}_amd64.deb) |
+            | Linux (x64) | [`Stemify-${{ env.VERSION }}.AppImage`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/Stemify-${{ env.VERSION }}.AppImage) · [`.deb`](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/Stemify-${{ env.VERSION }}-amd64.deb) |
 
             The Demucs model (~84 MB) is downloaded automatically on first use.
             macOS: first launch requires right-click → Open (unsigned app).
