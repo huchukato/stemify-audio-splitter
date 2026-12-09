@@ -17,6 +17,9 @@ demucs-backend/*.log
 node_modules/
 dist/
 build/
+!demucs-gui/build/
+demucs-gui/build/*
+!demucs-gui/build/afterPack.js
 dist-electron/
 release/
 

@@ -2,7 +2,15 @@
 
 All notable changes to Stemify are documented here.
 
-## [1.5.3] — Unreleased
+## [1.5.4] — 2026-12-10
+
+### Added
+- **In-app auto-update** — the update banner now downloads and installs the new version directly: electron-updater on Windows and Linux (AppImage), signed zip + self-replace on macOS. Shows download progress and a "Restart to update" action; falls back to the release page when auto-update isn't available.
+
+### Changed
+- **App icon assets** — added `icon.ico`, removed the legacy `icon.iconset` folder; refreshed `icns`/`png`.
+
+## [1.5.3] — 2026-12-09
 
 ### Added
 - **Linux builds restored** — `AppImage` + `deb` (x64) are back in the release assets. The earlier attempt produced >1 GB bundles: `uv run` implicitly re-synced the environment to `uv.lock`, reinstalling CUDA-enabled torch over the CPU-only install (Windows was unaffected — PyPI torch is CPU-only there). The PyInstaller step now runs with `uv run --no-sync`, keeping the CPU torch (~500 MB bundles).

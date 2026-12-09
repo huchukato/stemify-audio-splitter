@@ -94,6 +94,8 @@ jobs:
             demucs-gui/release/*.deb
             demucs-gui/release/*.yml
             demucs-gui/release/*.blockmap
+            demucs-gui/release/*.yml
+            demucs-gui/release/*.blockmap
           if-no-files-found: error
 
   release:
@@ -132,3 +134,6 @@ jobs:
             artifacts/**/*.exe
             artifacts/**/*.AppImage
             artifacts/**/*.deb
+            artifacts/**/*.zip
+            artifacts/**/*.yml
+            artifacts/**/*.blockmap

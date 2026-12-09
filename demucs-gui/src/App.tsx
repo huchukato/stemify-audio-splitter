@@ -36,7 +36,7 @@ export default function App() {
   const [format, setFormat] = useState<'wav' | 'mp3'>('wav');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [muted, setMuted] = useState<Record<string, boolean>>({});
-  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null);
+  const [updateInfo, setUpdateInfo] = useState<(UpdateInfo & { phase?: "ready" | "downloading" | "done"; percent?: number; err?: string }) | null>(null);
 
   const refreshLibrary = async () => {
     setLibrary(await getLibrary());
@@ -53,8 +53,13 @@ export default function App() {
     checkServer();
     refreshLibrary();
     window.stemify?.checkUpdate?.().then((u) => {
-      if (u && !u.upToDate) setUpdateInfo(u);
+      if (u && !u.upToDate) setUpdateInfo({ ...u, phase: "ready" });
     }).catch(() => {});
+    window.stemify?.onUpdateEvent?.((e) => {
+      if (e.type === "progress") setUpdateInfo((u) => u && { ...u, phase: "downloading", percent: e.percent });
+      else if (e.type === "downloaded") setUpdateInfo((u) => u && { ...u, phase: "done" });
+      else if (e.type === "error") setUpdateInfo((u) => u && { ...u, phase: u.phase === "done" ? "done" : "ready", err: e.error });
+    });
   }, []);
 
   const handleFileUpload = async (file: File) => {
@@ -150,13 +155,38 @@ export default function App() {
           <span>
             Stemify <b>{updateInfo.latest}</b> available — you have {updateInfo.current}
           </span>
-          <a
-            href={updateInfo.releaseUrl}
-            onClick={(e) => { e.preventDefault(); window.stemify?.openExternal?.(updateInfo.releaseUrl ?? ''); }}
-            className="font-semibold underline underline-offset-2"
-          >
-            Download
-          </a>
+          {updateInfo.phase === "done" ? (
+            <button
+              onClick={() => window.stemify?.installUpdate?.(updateInfo.newApp)}
+              className="font-semibold underline underline-offset-2"
+            >
+              Restart to update
+            </button>
+          ) : updateInfo.auto ? (
+            updateInfo.phase === "downloading" ? (
+              <span className="font-semibold">Downloading update… {updateInfo.percent ?? 0}%</span>
+            ) : (
+              <button
+                onClick={async () => {
+                  setUpdateInfo({ ...updateInfo, phase: "downloading", percent: 0 });
+                  const r = await window.stemify?.downloadUpdate?.(updateInfo.zipUrl);
+                  setUpdateInfo((u) => u && { ...u, phase: r?.ok ? "done" : "ready", newApp: r?.newApp, err: r?.ok ? undefined : r?.error });
+                }}
+                className="font-semibold underline underline-offset-2"
+              >
+                Update
+              </button>
+            )
+          ) : (
+            <a
+              href={updateInfo.releaseUrl}
+              onClick={(e) => { e.preventDefault(); window.stemify?.openExternal?.(updateInfo.releaseUrl ?? ''); }}
+              className="font-semibold underline underline-offset-2"
+            >
+              Download
+            </a>
+          )}
+          {updateInfo.err && <span className="text-red-200 max-w-64 truncate" title={updateInfo.err}>{updateInfo.err}</span>}
           <button onClick={() => setUpdateInfo(null)} className="ml-1 opacity-70 hover:opacity-100" aria-label="Dismiss">✕</button>
         </div>
       )}

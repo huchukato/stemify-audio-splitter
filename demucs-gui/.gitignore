@@ -5,7 +5,8 @@ node_modules/
 
 # Build files
 dist/
-build/
+build/*
+!build/afterPack.js
 dist-electron/
 *.dmg
 *.exe

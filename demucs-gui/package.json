@@ -1,6 +1,6 @@
 {
   "name": "stemify-desktop",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Stemify - The Audio Splitter (Desktop App)",
   "author": "huchukato",
   "main": "electron/main.js",
@@ -39,6 +39,12 @@
           "arch": [
             "arm64"
           ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
         }
       ]
     },
@@ -70,7 +76,18 @@
           ]
         }
       ]
-    }
+    },
+    "deb": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "huchukato",
+        "repo": "stemify-audio-splitter"
+      }
+    ],
+    "afterPack": "build/afterPack.js"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.24",
@@ -83,6 +100,7 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.1.3",
+    "electron-updater": "^6.8.11",
     "lucide-react": "^1.83.0",
     "react": "^19.2.4",
     "react-dom": "^19.3.1",
