@@ -1,6 +1,6 @@
 {
   "name": "stemify-desktop",
-  "version": "1.5.4",
+  "version": "1.5.5",
   "description": "Stemify - The Audio Splitter (Desktop App)",
   "author": "huchukato",
   "main": "electron/main.js",

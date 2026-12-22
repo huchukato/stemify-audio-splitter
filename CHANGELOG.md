@@ -2,6 +2,11 @@
 
 All notable changes to Stemify are documented here.
 
+## [1.5.5] — 2026-12-22
+
+### Changed
+- **Dependency updates** — Electron 45.8.2, Vite 8.4.5, postcss 8.5.35, lucide-react 1.95
+
 ## [1.5.4] — 2026-12-10
 
 ### Added
