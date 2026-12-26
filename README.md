@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/huchukato/stemify-audio-splitter/main/img/site.jpg" alt="Stemify - The Audio Splitter" width="100%">
+  <img src="https://raw.githubusercontent.com/huchukato/stemify-audio-splitter/main/img/stemify-site.jpg" alt="Stemify - The Audio Splitter" width="100%">
 </p>
 
 # Stemify - The Audio Splitter
