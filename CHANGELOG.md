@@ -2,6 +2,11 @@
 
 All notable changes to Stemify are documented here.
 
+## [1.5.6] — 2027-01-02
+
+### Fixed
+- **Security audit clean** — build-chain transitives pinned to patched versions via overrides: tar 8.2.4, minimatch 11.0.33, semver 7.8.6 (electron-builder 26.18.1, electron-updater 6.8.12)
+
 ## [1.5.5] — 2026-12-22
 
 ### Changed

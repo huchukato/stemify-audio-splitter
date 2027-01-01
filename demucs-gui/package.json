@@ -1,6 +1,6 @@
 {
   "name": "stemify-desktop",
-  "version": "1.5.5",
+  "version": "1.5.6",
   "description": "Stemify - The Audio Splitter (Desktop App)",
   "author": "huchukato",
   "main": "electron/main.js",
@@ -113,8 +113,14 @@
     "fsevents@2.3.3": true
   },
   "overrides": {
-    "tar": "8.0.2",
+    "tar": "8.2.4",
     "cross-spawn": "8.0.0",
-    "minimatch": "11.0.8"
+    "minimatch": "11.0.33",
+    "electron-updater": {
+      "semver": "7.8.6"
+    },
+    "app-builder-lib": {
+      "semver": "7.8.6"
+    }
   }
 }
